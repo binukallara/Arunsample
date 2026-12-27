@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ഫാത്തിമ & അഷ്റഫ് — വിവാഹ ക്ഷണം</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #9a7b2e;
+    --cream: #faf6ef;
+    --cream-dark: #f0e8da;
+    --emerald: #1a4a3a;
+    --emerald-light: #2d6b55;
+    --text: #2c2416;
+    --text-light: #6b5d4a;
+    --white: #ffffff;
+    --shadow: 0 20px 60px rgba(26, 74, 58, 0.15);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', 'Noto Sans Malayalam', Georgia, serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== LANDING PAGE ===== */
+  #landing {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #1a4a3a 0%, #0d2b22 50%, #1a4a3a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+
+  #landing.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .landing-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: 
+      radial-gradient(circle at 25% 25%, var(--gold) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .landing-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 1.2s ease 0.3s forwards;
+  }
+
+  .landing-ornament {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.6s forwards;
+  }
+
+  .landing-names {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    opacity: 0;
+    animation: fadeInUp 1.2s ease 0.9s forwards;
+  }
+
+  .landing-names .amp {
+    font-family: 'Amiri', serif;
+    font-size: 0.6em;
+    color: var(--gold);
+    display: block;
+    margin: 0.3rem 0;
+  }
+
+  .landing-subtitle {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    color: var(--gold-light);
+    margin-top: 1.5rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.3s forwards;
+  }
+
+  .landing-date {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    color: var(--gold-light);
+    margin-top: 0.8rem;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.5s forwards;
+  }
+
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.8s forwards;
+  }
+
+  .open-btn:hover {
+    background: var(--gold);
+    color: var(--emerald);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.4);
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  #main-content {
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s;
+  }
+
+  #main-content.visible {
+    opacity: 1;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+    padding: 4rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(201, 168, 76, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(26, 74, 58, 0.05) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--gold-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+  }
+
+  .hero-names {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    font-weight: 700;
+    color: var(--emerald);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-names .amp {
+    font-family: 'Amiri', serif;
+    font-size: 0.55em;
+    color: var(--gold);
+    display: block;
+    margin: 0.2rem 0;
+  }
+
+  .hero-tagline {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--text-light);
+    margin-top: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-date-badge {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 2rem;
+    background: var(--emerald);
+    color: var(--gold-light);
+    border-radius: 50px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Section Styles */
+  section {
+    padding: 5rem 0;
+    position: relative;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .section-title .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold-dark);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--emerald);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .section-title .line {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 1rem auto 0;
+  }
+
+  /* Countdown */
+  .countdown-section {
+    background: var(--emerald);
+    color: var(--white);
+  }
+
+  .countdown-section .section-title h2 {
+    color: var(--gold-light);
+  }
+
+  .countdown-section .section-title .arabic {
+    color: var(--gold);
+  }
+
+  .countdown-section .section-title .line {
+    background: var(--gold);
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .countdown-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: var(--radius);
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .countdown-number {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-label {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .countdown-message {
+    text-align: center;
+    margin-top: 2rem;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+  }
+
+  /* Event Timeline */
+  .timeline {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 2rem);
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 2rem);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    border-radius: 50%;
+    top: 0.5rem;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.3);
+  }
+
+  .timeline-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(26, 74, 58, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    max-width: 280px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(26, 74, 58, 0.15);
+  }
+
+  .timeline-card .event-time {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.8rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .timeline-card .event-title {
+    font-size: 1.3rem;
+    color: var(--emerald);
+    font-weight: 600;
+    margin: 0.3rem 0;
+  }
+
+  .timeline-card .event-desc {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  /* Venue / Map */
+  .venue-section {
+    background: var(--cream-dark);
+  }
+
+  .venue-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .venue-info {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .venue-name {
+    font-size: 1.6rem;
+    color: var(--emerald);
+    font-weight: 600;
+  }
+
+  .venue-address {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .venue-map {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    display: block;
+  }
+
+  .directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    padding: 0.7rem 1.8rem;
+    background: var(--emerald);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+  }
+
+  .directions-btn:hover {
+    background: var(--gold-dark);
+    transform: translateY(-2px);
+  }
+
+  /* RSVP */
+  .rsvp-section {
+    background: var(--emerald);
+    color: var(--white);
+  }
+
+  .rsvp-section .section-title h2 { color: var(--gold-light); }
+  .rsvp-section .section-title .arabic { color: var(--gold); }
+  .rsvp-section .section-title .line { background: var(--gold); }
+
+  .rsvp-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    border-radius: var(--radius);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .form-group select option {
+    background: var(--emerald);
+    color: var(--white);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--gold);
+    color: var(--emerald);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.4);
+  }
+
+  .rsvp-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    color: var(--gold-light);
+  }
+
+  /* Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--cream-dark), var(--gold-light));
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--gold-dark);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    transition: transform 0.3s ease;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(26, 74, 58, 0.08);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .contact-card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-card h3 {
+    font-size: 1.2rem;
+    color: var(--emerald);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-card p {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.4rem;
+    background: #25D366;
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .whatsapp-btn:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--emerald);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 0.85rem;
+  }
+
+  footer .arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Music Toggle */
+  .music-toggle {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--emerald);
+    border: 2px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(26, 74, 58, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .music-toggle:hover {
+    transform: scale(1.1);
+    background: var(--gold);
+    color: var(--emerald);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .countdown-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline::before {
+      left: 20px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-left: 3.5rem;
+      padding-right: 0;
+    }
+
+    .timeline-dot {
+      left: 20px;
+    }
+
+    .timeline-card {
+      max-width: 100%;
+    }
+
+    .music-toggle {
+      bottom: 1.2rem;
+      right: 1.2rem;
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+  <div class="landing-pattern"></div>
+  <div class="landing-content">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="landing-ornament"></div>
+    <div class="landing-names">
+      ഫാത്തിമ നസ്രിൻ
+      <span class="amp">&</span>
+      മുഹമ്മദ് അഷ്റഫ്
+    </div>
+    <div class="landing-subtitle">വിവാഹ ക്ഷണം</div>
+    <div class="landing-date">2026 ഡിസംബർ 20 · കൊല്ലം</div>
+    <button class="open-btn" onclick="openInvitation()">
+      <span>✉</span> ക്ഷണം തുറക്കുക
+    </button>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="main-content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</div>
+      <div class="hero-divider"></div>
+      <div class="hero-names">
+        ഫാത്തിമ നസ്രിൻ
+        <span class="amp">&</span>
+        മുഹമ്മദ് അഷ്റഫ്
+      </div>
+      <div class="hero-tagline">സ്നേഹത്തോടെ ഞങ്ങളുടെ വിവാഹത്തിലേക്ക് സ്വാഗതം</div>
+      <div class="hero-date-badge">2026 ഡിസംബർ 20 · ഞായറാഴ്ച</div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="countdown-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">الْعَدُّ التَّنَازُلِيّ</span>
+        <h2>വിവാഹത്തിലേക്കുള്ള കൗണ്ട്ഡൗൺ</h2>
+        <div class="line"></div>
+      </div>
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-item">
+          <div class="countdown-number" id="days">00</div>
+          <div class="countdown-label">ദിവസം</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="hours">00</div>
+          <div class="countdown-label">മണിക്കൂർ</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="minutes">00</div>
+          <div class="countdown-label">മിനിറ്റ്</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-number" id="seconds">00</div>
+          <div class="countdown-label">സെക്കൻഡ്</div>
+        </div>
+      </div>
+      <div class="countdown-message" id="countdown-message"></div>
+    </div>
+  </section>
+
+  <!-- Event Timeline -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">بَرْنَامَجُ الْحَفْلِ</span>
+        <h2>വിവാഹ ചടങ്ങുകൾ</h2>
+        <div class="line"></div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="event-time">വെള്ളിയാഴ്ച · 4:00 PM</div>
+            <div class="event-title">നിക്കാഹ്</div>
+            <div class="event-desc">മസ്ജിദ് ജുമാ, കൊല്ലം · മൗലവി അബ്ദുൽ റഹ്മാൻ</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="event-time">വെള്ളിയാഴ്ച · 6:30 PM</div>
+            <div class="event-title">സ്വൽക്കാപ്പ്</div>
+            <div class="event-desc">Younus Convention Centre, Asramam</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="event-time">ശനിയാഴ്ച · 12:00 PM</div>
+            <div class="event-title">റിസപ്ഷൻ</div>
+            <div class="event-desc">Younus Convention Centre, Hall 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venue / Map -->
+  <section class="venue-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">الْمَكَانُ</span>
+        <h2>വേദി</h2>
+        <div class="line"></div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-info">
+          <div class="venue-name">Younus Convention Centre</div>
+          <div class="venue-address">Ashramam Road, Asramam, Kollam, Kerala 691002</div>
+          <a href="https://www.google.com/maps/search/Younus+Convention+Centre+Ashramam+Kollam" target="_blank" class="directions-btn">
+            📍 ദിശകൾ നേടുക
+          </a>
+        </div>
+        <iframe 
+          class="venue-map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.7!2d76.58!3d8.88!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fefc5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sYounus%20Convention%20Centre%2C%20Kollam!5e0!3m2!1sen!2sin!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">تَأْكِيدُ الْحُضُورِ</span>
+        <h2>RSVP — സന്നിഹിതി സ്ഥിരീകരിക്കുക</h2>
+        <div class="line"></div>
+      </div>
+      <form class="rsvp-form" id="rsvp-form" onsubmit="submitRSVP(event)">
+        <div class="form-group">
+          <label>നിങ്ങളുടെ പേര് *</label>
+          <input type="text" id="rsvp-name" required placeholder="പൂർണ്ണ നാമം">
+        </div>
+        <div class="form-group">
+          <label>ഫോൺ നമ്പർ</label>
+          <input type="tel" id="rsvp-phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>സന്നിഹിതരാകുമോ? *</label>
+          <select id="rsvp-attend" required>
+            <option value="">തിരഞ്ഞെടുക്കുക</option>
+            <option value="yes">അതെ, ഞാൻ വരും</option>
+            <option value="no">ഇല്ല, എനിക്ക് വരാൻ കഴിയില്ല</option>
+            <option value="maybe">ഉറപ്പില്ല</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>അതിഥികളുടെ എണ്ണം</label>
+          <select id="rsvp-guests">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>സന്ദേശം (ഓപ്ഷണൽ)</label>
+          <textarea id="rsvp-message" rows="3" placeholder="ആശംസകൾ..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">✉ അയയ്ക്കുക</button>
+      </form>
+      <div class="rsvp-success" id="rsvp-success">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🤲</div>
+        <p>ജസാക്കല്ലാഹു ഖൈറൻ! നിങ്ങളുടെ മറുപടി ലഭിച്ചു.</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.7;">(ഡെമോ — യഥാർത്ഥ ഡാറ്റ സേവ് ചെയ്യപ്പെടുന്നില്ല)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">الْمَعْرِضُ</span>
+        <h2>ഗാലറി</h2>
+        <div class="line"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">💑</div>
+        <div class="gallery-item">🌹</div>
+        <div class="gallery-item">🕌</div>
+        <div class="gallery-item">💍</div>
+        <div class="gallery-item">🌙</div>
+        <div class="gallery-item">✨</div>
+      </div>
+      <p style="text-align: center; font-family: 'Noto Sans Malayalam', sans-serif; font-size: 0.8rem; color: var(--text-light); margin-top: 1.5rem;">
+        (ഫോട്ടോകൾ പിന്നീട് ചേർക്കാം — ഈ ബോക്സുകൾ മാറ്റി `<img>` ടാഗ് ഉപയോഗിക്കുക)
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section style="background: var(--cream-dark);">
+    <div class="container">
+      <div class="section-title">
+        <span class="arabic">التَّوَاصُلُ</span>
+        <h2>ബന്ധപ്പെടുക</h2>
+        <div class="line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon">👰</div>
+          <h3>ഫാത്തിമ നസ്രിൻ</h3>
+          <p>വധു</p>
+          <a href="https://wa.me/919876543210?text=അസ്സലാമു അലൈക്കും" target="_blank" class="whatsapp-btn">
+            💬 WhatsApp
+          </a>
+        </div>
+        <div class="contact-card">
+          <div class="icon">🤵</div>
+          <h3>മുഹമ്മദ് അഷ്റഫ്</h3>
+          <p>വരൻ</p>
+          <a href="https://wa.me/919876543211?text=അസ്സലാമു അലൈക്കും" target="_blank" class="whatsapp-btn">
+            💬 WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</span>
+    <p>ഫാത്തിമ നസ്രിൻ & മുഹമ്മദ് അഷ്റഫ് · 2026 ഡിസംബർ 20 · കൊല്ലം</p>
+    <p style="margin-top: 0.8rem; opacity: 0.6; font-size: 0.75rem;">സ്നേഹത്തോടെ ❤️</p>
+  </footer>
+
+</div>
+
+<!-- Music Toggle -->
+<button class="music-toggle" id="music-toggle" onclick="toggleMusic()" title="സംഗീതം">♪</button>
+
+<!-- Audio (placeholder - replace src with your own) -->
+<audio id="bg-music" loop>
+  <!-- <source src="your-music.mp3" type="audio/mpeg"> -->
+</audio>
+
+<script>
+  // ============================================================
+  // CONFIG — ഇവിടെ മാറ്റങ്ങൾ വരുത്തുക
+  // ============================================================
+  const CONFIG = {
+    brideName: "ഫാത്തിമ നസ്രിൻ",
+    groomName: "മുഹമ്മദ് അഷ്റഫ്",
+    weddingDate: "2026-12-20T10:00:00", // ISO format
+    venueName: "Younus Convention Centre",
+    venueAddress: "Ashramam Road, Asramam, Kollam, Kerala 691002",
+    venueMapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.7!2d76.58!3d8.88!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05fefc5c5c5c5c%3A0x5c5c5c5c5c5c5c5c!2sYounus%20Convention%20Centre%2C%20Kollam!5e0!3m2!1sen!2sin!4v1234567890",
+    brideWhatsApp: "919876543210",
+    groomWhatsApp: "919876543211"
+  };
+
+  // ===== LANDING PAGE =====
+  function openInvitation() {
+    document.getElementById('landing').classList.add('hidden');
+    document.getElementById('main-content').classList.add('visible');
+    // Try to play music
+    const audio = document.getElementById('bg-music');
+    if (audio && audio.querySelector('source')) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  // ===== COUNTDOWN =====
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const target = new Date(CONFIG.weddingDate).getTime();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '00';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      document.getElementById('countdown-message').textContent = '🤲 അൽഹംദുലില്ലാഹ് — വിവാഹം കഴിഞ്ഞു!';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  // ===== RSVP =====
+  function submitRSVP(e) {
+    e.preventDefault();
+    const name = document.getElementById('rsvp-name').value.trim();
+    const attend = document.getElementById('rsvp-attend').value;
+
+    if (!name || !attend) {
+      alert('ദയവായി പേരും സന്നിഹിതി വിവരവും നൽകുക');
+      return;
+    }
+
+    // Hide form, show success
+    document.getElementById('rsvp-form').style.display = 'none';
+    document.getElementById('rsvp-success').style.display = 'block';
+
+    // In a real implementation, you would send this data to a backend
+    // or use a service like Formspree / Google Forms / Supabase
+    console.log('RSVP submitted:', {
+      name,
+      phone: document.getElementById('rsvp-phone').value,
+      attend,
+      guests: document.getElementById('rsvp-guests').value,
+      message: document.getElementById('rsvp-message').value
+    });
+  }
+
+  // ===== MUSIC =====
+  let musicPlaying = false;
+  function toggleMusic() {
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('music-toggle');
+
+    if (!audio.querySelector('source')) {
+      // No music source configured
+      btn.textContent = '🔇';
+      btn.title = 'സംഗീതം ലഭ്യമല്ല';
+      setTimeout(() => {
+        btn.textContent = '♪';
+        btn.title = 'സംഗീതം';
+      }, 1500);
+      return;
+    }
+
+    if (musicPlaying) {
+      audio.pause();
+      btn.textContent = '♪';
+      btn.style.opacity = '0.7';
+    } else {
+      audio.play().catch(() => {
+        btn.textContent = '🔇';
+        setTimeout(() => { btn.textContent = '♪'; }, 1500);
+      });
+      btn.textContent = '♫';
+      btn.style.opacity = '1';
+    }
+    musicPlaying = !musicPlaying;
+  }
+
+  // ===== INIT =====
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Update names from CONFIG
+  document.addEventListener('DOMContentLoaded', function() {
+    // You can also update DOM elements from CONFIG if needed
+    // This makes it easy to change everything in one place
+  });
+</script>
+
+</body>
+</html>
